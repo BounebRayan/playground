@@ -1,36 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FitArena
 
-## Getting Started
+Competitive fitness gaming platform — real-time bodyweight exercise battles with AI pose detection, ELO rankings, and esports-style progression.
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router) + TypeScript
+- **PostgreSQL** + Prisma ORM
+- **NextAuth.js** (Email, Google, Discord)
+- **Socket.io** + Redis (matchmaking)
+- **Tailwind CSS** + shadcn/ui
+- **MediaPipe Pose** (Sprint 2)
+- **Zustand** + TanStack Query
+
+## Quick Start
+
+### 1. Install dependencies
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Start infrastructure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run docker:dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3. Configure environment
 
-## Learn More
+```bash
+cp .env.example .env
+```
 
-To learn more about Next.js, take a look at the following resources:
+Update `.env` with your values. For local dev, defaults work with Docker Compose.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 4. Set up database
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run db:generate
+npm run db:push
+npm run db:seed
+```
 
-## Deploy on Vercel
+### 5. Run development servers
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+# Terminal 1 — Next.js
+npm run dev
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Terminal 2 — Socket.io (optional)
+npm run socket:dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Project Structure
+
+```
+src/
+├── app/           # Next.js App Router pages & API
+├── components/    # UI components
+├── lib/           # Utilities, auth, ELO, pose detection
+├── server/        # Socket.io server, services, repositories
+├── stores/        # Zustand state
+├── hooks/         # React hooks
+└── types/         # TypeScript types
+```
+
+## Development Roadmap
+
+| Sprint | Focus | Status |
+|--------|-------|--------|
+| 0 | Foundation (auth, schema, UI shell) | ✅ Current |
+| 1 | User profiles & settings | Planned |
+| 2 | MediaPipe pose detection | Planned |
+| 3 | Realtime battles (Socket.io) | Planned |
+| 4 | Ranked matchmaking (Redis) | Planned |
+| 5 | Achievements, challenges, notifications | Planned |
+| 6 | Clans & seasons | Planned |
+| 7 | Admin dashboard & polish | Planned |
+
+## Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start Next.js dev server |
+| `npm run socket:dev` | Start Socket.io server |
+| `npm run db:migrate` | Run Prisma migrations |
+| `npm run db:seed` | Seed achievements & season |
+| `npm run docker:dev` | Start Postgres + Redis |
+
+## License
+
+Private — All rights reserved.
